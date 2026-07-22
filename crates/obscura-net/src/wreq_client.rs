@@ -55,6 +55,8 @@ impl StealthHttpClient {
         let mut builder = wreq::Client::builder()
             .emulation(emulation_opts)
             .timeout(Duration::from_secs(30))
+            // Match the standard client for NDLP custom certificates.
+            .tls_cert_verification(false)
             .redirect(wreq::redirect::Policy::none());
 
         if let Some(proxy) = proxy_url {
